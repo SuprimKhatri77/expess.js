@@ -2,6 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 import { auth } from "../utils/auth/auth";
 import { fromNodeHeaders } from "better-auth/node";
 import { db } from "../db";
+import { user } from "../db/schema";
+import { eq } from "drizzle-orm";
 
 type ResponseType =
   | { success: true; userId: string }
@@ -23,9 +25,10 @@ export async function getCurrentUser(
         .status(400)
         .json({ success: false, message: "Not authenticated." });
 
-    const userRecord = await db.query.user.findFirst({
-      where: (fields, { eq }) => eq(fields.id, session.user.id),
-    });
+    const [userRecord] = await db
+      .select()
+      .from(user)
+      .where(eq(user.id, session.user.id));
 
     if (!userRecord) {
       await auth.api.signOut({ headers });

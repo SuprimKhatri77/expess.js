@@ -81,9 +81,12 @@ You request a password reset.
     expiresIn: 3600,
   },
   advanced: {
+    cookiePrefix: "better-auth",
     defaultCookieAttributes: {
       secure: true,
-      sameSite: "None",
+      sameSite: "none",
+      httpOnly: process.env.NODE_ENV === "prodcution",
+      path: "/",
     },
     useSecureCookies: process.env.NODE_ENV === "production",
   },

@@ -7,7 +7,7 @@ export async function getUserSessionController(
   request: Request,
   response: Response
 ) {
-  // console.log("incoming request for session: ", request.headers);
+  console.log("incoming request for session: ", request.headers);
   const headers = fromNodeHeaders(request.headers);
   try {
     const result = await getUserSessionService(headers);

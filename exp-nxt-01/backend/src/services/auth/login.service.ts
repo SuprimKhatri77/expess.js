@@ -39,12 +39,6 @@ export async function loginService(
     validateFields.data;
 
   try {
-    const [userRecord] = await db
-      .select()
-      .from(user)
-      .where(eq(user.email, email));
-    if (!userRecord) return { success: false, message: "User not found." };
-
     const { headers: responseHeaders } = await auth.api.signInEmail({
       returnHeaders: true,
       body: {
